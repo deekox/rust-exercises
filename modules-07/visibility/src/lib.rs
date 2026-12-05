@@ -2,18 +2,21 @@
 
 
 
-mod a {
-    pub mod b {
+pub mod a {
+     pub mod b {
 	pub fn f() {}
     }
 }
 
 use a::b::f as fuck;
+// use a::b::f as fuck;
 
+#[allow(dead_code)]
 fn f() {
     a::b::f();
     fuck();
 }
+#[allow(dead_code)]
 fn pf() {}
 /*
 mod l1a {
